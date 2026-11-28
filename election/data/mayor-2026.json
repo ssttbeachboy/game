@@ -2,15 +2,15 @@
  "electionId": "2026-local-mayor",
  "electionName": "115年地方公職人員選舉 直轄市長、縣市長",
  "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
- "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
- "fetchedAt": "2026-11-28T13:43:45.073Z",
+ "sourceUpdatedAt": "2026-11-28T21:45:00+08:00",
+ "fetchedAt": "2026-11-28T13:46:17.152Z",
  "districts": [
   {
    "id": "63000",
    "name": "臺北市",
    "kind": "CM",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/63000000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 1787,
    "totalStations": 1790,
    "candidates": [
@@ -70,8 +70,8 @@
    "name": "新北市",
    "kind": "CM",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/65000000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
-   "countedStations": 2716,
+   "sourceUpdatedAt": "2026-11-28T21:45:00+08:00",
+   "countedStations": 2720,
    "totalStations": 2728,
    "candidates": [
     {
@@ -79,7 +79,7 @@
      "number": 1,
      "name": "蘇巧慧",
      "party": "民主進步黨",
-     "votes": 1049643,
+     "votes": 1052010,
      "officiallyElected": null
     },
     {
@@ -87,7 +87,7 @@
      "number": 2,
      "name": "蘇輝湟",
      "party": "無黨籍及未經政黨推薦",
-     "votes": 11760,
+     "votes": 11787,
      "officiallyElected": null
     },
     {
@@ -95,7 +95,7 @@
      "number": 3,
      "name": "李四川",
      "party": "中國國民黨",
-     "votes": 1113980,
+     "votes": 1116564,
      "officiallyElected": null
     }
    ],
@@ -106,7 +106,7 @@
    "name": "桃園市",
    "kind": "CM",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/68000000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 1479,
    "totalStations": 1479,
    "candidates": [
@@ -134,7 +134,7 @@
    "name": "臺中市",
    "kind": "CM",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/66000000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 1980,
    "totalStations": 1980,
    "candidates": [
@@ -170,7 +170,7 @@
    "name": "臺南市",
    "kind": "CM",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/67000000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 1563,
    "totalStations": 1563,
    "candidates": [
@@ -214,7 +214,7 @@
    "name": "高雄市",
    "kind": "CM",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/64000000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 2089,
    "totalStations": 2089,
    "candidates": [
@@ -266,8 +266,8 @@
    "name": "新竹縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10004000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
-   "countedStations": 428,
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
+   "countedStations": 430,
    "totalStations": 492,
    "candidates": [
     {
@@ -275,7 +275,7 @@
      "number": 1,
      "name": "鄭朝方",
      "party": "民主進步黨",
-     "votes": 143930,
+     "votes": 144686,
      "officiallyElected": null
     },
     {
@@ -283,7 +283,7 @@
      "number": 2,
      "name": "徐欣瑩",
      "party": "中國國民黨",
-     "votes": 106559,
+     "votes": 107148,
      "officiallyElected": null
     },
     {
@@ -291,7 +291,7 @@
      "number": 3,
      "name": "朱定瑀",
      "party": "無黨籍及未經政黨推薦",
-     "votes": 5809,
+     "votes": 5836,
      "officiallyElected": null
     }
    ],
@@ -302,7 +302,7 @@
    "name": "苗栗縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10005000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 506,
    "totalStations": 508,
    "candidates": [
@@ -330,7 +330,7 @@
    "name": "彰化縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10007000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 1026,
    "totalStations": 1087,
    "candidates": [
@@ -374,7 +374,7 @@
    "name": "南投縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10008000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 485,
    "totalStations": 496,
    "candidates": [
@@ -402,8 +402,8 @@
    "name": "雲林縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10009000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
-   "countedStations": 624,
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
+   "countedStations": 626,
    "totalStations": 638,
    "candidates": [
     {
@@ -411,7 +411,7 @@
      "number": 1,
      "name": "吳炳輝",
      "party": "無黨籍及未經政黨推薦",
-     "votes": 3018,
+     "votes": 3024,
      "officiallyElected": null
     },
     {
@@ -419,7 +419,7 @@
      "number": 2,
      "name": "張嘉郡",
      "party": "中國國民黨",
-     "votes": 172731,
+     "votes": 173296,
      "officiallyElected": null
     },
     {
@@ -427,7 +427,7 @@
      "number": 3,
      "name": "劉建國",
      "party": "民主進步黨",
-     "votes": 172681,
+     "votes": 173319,
      "officiallyElected": null
     },
     {
@@ -435,7 +435,7 @@
      "number": 4,
      "name": "林佳瑜",
      "party": "無黨籍及未經政黨推薦",
-     "votes": 2739,
+     "votes": 2750,
      "officiallyElected": null
     }
    ],
@@ -446,8 +446,8 @@
    "name": "嘉義縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10010000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
-   "countedStations": 533,
+   "sourceUpdatedAt": "2026-11-28T21:45:00+08:00",
+   "countedStations": 534,
    "totalStations": 540,
    "candidates": [
     {
@@ -455,7 +455,7 @@
      "number": 1,
      "name": "吳品叡",
      "party": "無黨籍及未經政黨推薦",
-     "votes": 115277,
+     "votes": 115596,
      "officiallyElected": null
     },
     {
@@ -463,7 +463,7 @@
      "number": 2,
      "name": "蔡易餘",
      "party": "民主進步黨",
-     "votes": 146110,
+     "votes": 146525,
      "officiallyElected": null
     }
    ],
@@ -474,7 +474,7 @@
    "name": "屏東縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10013000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 734,
    "totalStations": 740,
    "candidates": [
@@ -502,7 +502,7 @@
    "name": "宜蘭縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10002000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:45:00+08:00",
    "countedStations": 433,
    "totalStations": 436,
    "candidates": [
@@ -511,7 +511,7 @@
      "number": 1,
      "name": "林國漳",
      "party": "民主進步黨",
-     "votes": 130556,
+     "votes": 130895,
      "officiallyElected": null
     },
     {
@@ -519,7 +519,7 @@
      "number": 2,
      "name": "陳宏毅",
      "party": "無黨籍及未經政黨推薦",
-     "votes": 1560,
+     "votes": 1561,
      "officiallyElected": null
     },
     {
@@ -527,7 +527,7 @@
      "number": 3,
      "name": "吳宗憲",
      "party": "中國國民黨",
-     "votes": 107851,
+     "votes": 107658,
      "officiallyElected": null
     },
     {
@@ -535,7 +535,7 @@
      "number": 4,
      "name": "劉燦輝",
      "party": "無黨籍及未經政黨推薦",
-     "votes": 867,
+     "votes": 870,
      "officiallyElected": null
     },
     {
@@ -543,7 +543,7 @@
      "number": 5,
      "name": "楊鉯婷",
      "party": "無黨籍及未經政黨推薦",
-     "votes": 2262,
+     "votes": 2261,
      "officiallyElected": null
     }
    ],
@@ -554,8 +554,8 @@
    "name": "花蓮縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10015000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
-   "countedStations": 335,
+   "sourceUpdatedAt": "2026-11-28T21:45:00+08:00",
+   "countedStations": 337,
    "totalStations": 344,
    "candidates": [
     {
@@ -563,7 +563,7 @@
      "number": 1,
      "name": "魏嘉賢",
      "party": "無黨籍及未經政黨推薦",
-     "votes": 39633,
+     "votes": 39924,
      "officiallyElected": null
     },
     {
@@ -571,7 +571,7 @@
      "number": 2,
      "name": "張峻",
      "party": "無黨籍及未經政黨推薦",
-     "votes": 60596,
+     "votes": 61259,
      "officiallyElected": null
     },
     {
@@ -579,7 +579,7 @@
      "number": 3,
      "name": "游淑貞",
      "party": "中國國民黨",
-     "votes": 60992,
+     "votes": 61322,
      "officiallyElected": null
     },
     {
@@ -587,7 +587,7 @@
      "number": 4,
      "name": "羅佩秦",
      "party": "台灣工黨",
-     "votes": 600,
+     "votes": 609,
      "officiallyElected": null
     }
    ],
@@ -598,7 +598,7 @@
    "name": "臺東縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10014000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 225,
    "totalStations": 236,
    "candidates": [
@@ -642,7 +642,7 @@
    "name": "澎湖縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10016000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 121,
    "totalStations": 121,
    "candidates": [
@@ -702,7 +702,7 @@
    "name": "金門縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/09020000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:45:00+08:00",
    "countedStations": 101,
    "totalStations": 101,
    "candidates": [
@@ -770,7 +770,7 @@
    "name": "連江縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/09007000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 12,
    "totalStations": 12,
    "candidates": [
@@ -798,7 +798,7 @@
    "name": "基隆市",
    "kind": "CI",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10017000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:45:00+08:00",
    "countedStations": 288,
    "totalStations": 288,
    "candidates": [
@@ -834,7 +834,7 @@
    "name": "新竹市",
    "kind": "CI",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10018000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 359,
    "totalStations": 359,
    "candidates": [
@@ -870,7 +870,7 @@
    "name": "嘉義市",
    "kind": "CI",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10020000000000000.html",
-   "sourceUpdatedAt": "2026-11-28T21:42:00+08:00",
+   "sourceUpdatedAt": "2026-11-28T21:44:00+08:00",
    "countedStations": 221,
    "totalStations": 221,
    "candidates": [
