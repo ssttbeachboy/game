@@ -2,15 +2,15 @@
  "electionId": "2026-local-mayor",
  "electionName": "115年地方公職人員選舉 直轄市長、縣市長",
  "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
- "sourceUpdatedAt": "2026-11-29T00:10:00+08:00",
- "fetchedAt": "2026-11-28T16:11:19.096Z",
+ "sourceUpdatedAt": "2026-11-29T00:11:00+08:00",
+ "fetchedAt": "2026-11-28T16:11:58.890Z",
  "districts": [
   {
    "id": "63000",
    "name": "臺北市",
    "kind": "CM",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/63000000000000000.html",
-   "sourceUpdatedAt": "2026-11-29T00:09:00+08:00",
+   "sourceUpdatedAt": "2026-11-29T00:10:00+08:00",
    "countedStations": 1790,
    "totalStations": 1790,
    "candidates": [
@@ -70,7 +70,7 @@
    "name": "新北市",
    "kind": "CM",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/65000000000000000.html",
-   "sourceUpdatedAt": "2026-11-29T00:09:00+08:00",
+   "sourceUpdatedAt": "2026-11-29T00:10:00+08:00",
    "countedStations": 2728,
    "totalStations": 2728,
    "candidates": [
@@ -106,7 +106,7 @@
    "name": "桃園市",
    "kind": "CM",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/68000000000000000.html",
-   "sourceUpdatedAt": "2026-11-29T00:09:00+08:00",
+   "sourceUpdatedAt": "2026-11-29T00:10:00+08:00",
    "countedStations": 1479,
    "totalStations": 1479,
    "candidates": [
@@ -214,7 +214,7 @@
    "name": "高雄市",
    "kind": "CM",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/64000000000000000.html",
-   "sourceUpdatedAt": "2026-11-29T00:09:00+08:00",
+   "sourceUpdatedAt": "2026-11-29T00:10:00+08:00",
    "countedStations": 2089,
    "totalStations": 2089,
    "candidates": [
@@ -266,7 +266,7 @@
    "name": "新竹縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10004000000000000.html",
-   "sourceUpdatedAt": "2026-11-29T00:09:00+08:00",
+   "sourceUpdatedAt": "2026-11-29T00:10:00+08:00",
    "countedStations": 492,
    "totalStations": 492,
    "candidates": [
@@ -330,7 +330,7 @@
    "name": "彰化縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10007000000000000.html",
-   "sourceUpdatedAt": "2026-11-29T00:09:00+08:00",
+   "sourceUpdatedAt": "2026-11-29T00:10:00+08:00",
    "countedStations": 1087,
    "totalStations": 1087,
    "candidates": [
@@ -446,7 +446,7 @@
    "name": "嘉義縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10010000000000000.html",
-   "sourceUpdatedAt": "2026-11-29T00:09:00+08:00",
+   "sourceUpdatedAt": "2026-11-29T00:10:00+08:00",
    "countedStations": 540,
    "totalStations": 540,
    "candidates": [
@@ -502,7 +502,7 @@
    "name": "宜蘭縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10002000000000000.html",
-   "sourceUpdatedAt": "2026-11-29T00:10:00+08:00",
+   "sourceUpdatedAt": "2026-11-29T00:11:00+08:00",
    "countedStations": 436,
    "totalStations": 436,
    "candidates": [
@@ -642,7 +642,7 @@
    "name": "澎湖縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10016000000000000.html",
-   "sourceUpdatedAt": "2026-11-29T00:09:00+08:00",
+   "sourceUpdatedAt": "2026-11-29T00:10:00+08:00",
    "countedStations": 121,
    "totalStations": 121,
    "candidates": [
@@ -702,7 +702,7 @@
    "name": "金門縣",
    "kind": "CO",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/09020000000000000.html",
-   "sourceUpdatedAt": "2026-11-29T00:09:00+08:00",
+   "sourceUpdatedAt": "2026-11-29T00:10:00+08:00",
    "countedStations": 101,
    "totalStations": 101,
    "candidates": [
@@ -834,7 +834,7 @@
    "name": "新竹市",
    "kind": "CI",
    "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10018000000000000.html",
-   "sourceUpdatedAt": "2026-11-29T00:09:00+08:00",
+   "sourceUpdatedAt": "2026-11-29T00:10:00+08:00",
    "countedStations": 359,
    "totalStations": 359,
    "candidates": [
