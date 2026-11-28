@@ -1,0 +1,793 @@
+{
+ "electionId": "DEMO-fictional",
+ "electionName": "DEMO 虛構資料",
+ "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+ "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+ "fetchedAt": "2026-01-01T12:00:00Z",
+ "districts": [
+  {
+   "id": "63000",
+   "name": "臺北市",
+   "kind": "CM",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 154,
+   "totalStations": 800,
+   "candidates": [
+    {
+     "id": "63000-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 41056,
+     "officiallyElected": null
+    },
+    {
+     "id": "63000-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 3033,
+     "officiallyElected": null
+    },
+    {
+     "id": "63000-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 4558,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "65000",
+   "name": "新北市",
+   "kind": "CM",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 192,
+   "totalStations": 2000,
+   "candidates": [
+    {
+     "id": "65000-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 45830,
+     "officiallyElected": null
+    },
+    {
+     "id": "65000-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 4550,
+     "officiallyElected": null
+    },
+    {
+     "id": "65000-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 71539,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "68000",
+   "name": "桃園市",
+   "kind": "CM",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 0,
+   "totalStations": 2000,
+   "candidates": [
+    {
+     "id": "68000-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 0,
+     "officiallyElected": null
+    },
+    {
+     "id": "68000-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 0,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "66000",
+   "name": "臺中市",
+   "kind": "CM",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 143,
+   "totalStations": 1200,
+   "candidates": [
+    {
+     "id": "66000-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 5305,
+     "officiallyElected": null
+    },
+    {
+     "id": "66000-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 5305,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "67000",
+   "name": "臺南市",
+   "kind": "CM",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 121,
+   "totalStations": 1200,
+   "candidates": [
+    {
+     "id": "67000-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": null,
+     "officiallyElected": null
+    },
+    {
+     "id": "67000-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 46948,
+     "officiallyElected": null
+    },
+    {
+     "id": "67000-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 11059,
+     "officiallyElected": null
+    },
+    {
+     "id": "67000-4",
+     "number": 4,
+     "name": "虛構候選人D",
+     "party": "無黨籍及未經政黨推薦",
+     "votes": 31254,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "64000",
+   "name": "高雄市",
+   "kind": "CM",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 2000,
+   "totalStations": 2000,
+   "candidates": [
+    {
+     "id": "64000-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 458422,
+     "officiallyElected": false
+    },
+    {
+     "id": "64000-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 465212,
+     "officiallyElected": true
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10004",
+   "name": "新竹縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 101,
+   "totalStations": 1200,
+   "candidates": [
+    {
+     "id": "10004-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 1919,
+     "officiallyElected": null
+    },
+    {
+     "id": "10004-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 23028,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": "DEMO：模擬擷取失敗"
+  },
+  {
+   "id": "10005",
+   "name": "苗栗縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 148,
+   "totalStations": 500,
+   "candidates": [
+    {
+     "id": "10005-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 8732,
+     "officiallyElected": null
+    },
+    {
+     "id": "10005-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 32767,
+     "officiallyElected": null
+    },
+    {
+     "id": "10005-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 7133,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10007",
+   "name": "彰化縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 631,
+   "totalStations": 2000,
+   "candidates": [
+    {
+     "id": "10007-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 210880,
+     "officiallyElected": null
+    },
+    {
+     "id": "10007-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 176238,
+     "officiallyElected": null
+    },
+    {
+     "id": "10007-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 46694,
+     "officiallyElected": null
+    },
+    {
+     "id": "10007-4",
+     "number": 4,
+     "name": "虛構候選人D",
+     "party": "無黨籍及未經政黨推薦",
+     "votes": 26628,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10008",
+   "name": "南投縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 1169,
+   "totalStations": 2000,
+   "candidates": [
+    {
+     "id": "10008-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 89896,
+     "officiallyElected": null
+    },
+    {
+     "id": "10008-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 178272,
+     "officiallyElected": null
+    },
+    {
+     "id": "10008-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 46643,
+     "officiallyElected": null
+    },
+    {
+     "id": "10008-4",
+     "number": 4,
+     "name": "虛構候選人D",
+     "party": "無黨籍及未經政黨推薦",
+     "votes": 262206,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10009",
+   "name": "雲林縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 288,
+   "totalStations": 300,
+   "candidates": [
+    {
+     "id": "10009-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 73008,
+     "officiallyElected": null
+    },
+    {
+     "id": "10009-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 24278,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10010",
+   "name": "嘉義縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 1088,
+   "totalStations": 1200,
+   "candidates": [
+    {
+     "id": "10010-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 346310,
+     "officiallyElected": null
+    },
+    {
+     "id": "10010-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 139916,
+     "officiallyElected": null
+    },
+    {
+     "id": "10010-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 207481,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10013",
+   "name": "屏東縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 1891,
+   "totalStations": 2000,
+   "candidates": [
+    {
+     "id": "10013-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 280057,
+     "officiallyElected": null
+    },
+    {
+     "id": "10013-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 232025,
+     "officiallyElected": null
+    },
+    {
+     "id": "10013-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 192314,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10002",
+   "name": "宜蘭縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 357,
+   "totalStations": 500,
+   "candidates": [
+    {
+     "id": "10002-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 11959,
+     "officiallyElected": null
+    },
+    {
+     "id": "10002-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 83966,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10015",
+   "name": "花蓮縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 537,
+   "totalStations": 800,
+   "candidates": [
+    {
+     "id": "10015-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 192460,
+     "officiallyElected": null
+    },
+    {
+     "id": "10015-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 75502,
+     "officiallyElected": null
+    },
+    {
+     "id": "10015-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 160401,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10014",
+   "name": "臺東縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 589,
+   "totalStations": 1200,
+   "candidates": [
+    {
+     "id": "10014-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 17611,
+     "officiallyElected": null
+    },
+    {
+     "id": "10014-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 28448,
+     "officiallyElected": null
+    },
+    {
+     "id": "10014-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 123454,
+     "officiallyElected": null
+    },
+    {
+     "id": "10014-4",
+     "number": 4,
+     "name": "虛構候選人D",
+     "party": "無黨籍及未經政黨推薦",
+     "votes": 100836,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10016",
+   "name": "澎湖縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 387,
+   "totalStations": 500,
+   "candidates": [
+    {
+     "id": "10016-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 24071,
+     "officiallyElected": null
+    },
+    {
+     "id": "10016-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 147911,
+     "officiallyElected": null
+    },
+    {
+     "id": "10016-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 77477,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "09020",
+   "name": "金門縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 80,
+   "totalStations": 1200,
+   "candidates": [
+    {
+     "id": "09020-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 2536,
+     "officiallyElected": null
+    },
+    {
+     "id": "09020-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 25048,
+     "officiallyElected": null
+    },
+    {
+     "id": "09020-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 18280,
+     "officiallyElected": null
+    },
+    {
+     "id": "09020-4",
+     "number": 4,
+     "name": "虛構候選人D",
+     "party": "無黨籍及未經政黨推薦",
+     "votes": 18776,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "09007",
+   "name": "連江縣",
+   "kind": "CO",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 348,
+   "totalStations": 800,
+   "candidates": [
+    {
+     "id": "09007-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 49903,
+     "officiallyElected": null
+    },
+    {
+     "id": "09007-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 84703,
+     "officiallyElected": null
+    },
+    {
+     "id": "09007-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 70783,
+     "officiallyElected": null
+    },
+    {
+     "id": "09007-4",
+     "number": 4,
+     "name": "虛構候選人D",
+     "party": "無黨籍及未經政黨推薦",
+     "votes": 82650,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10017",
+   "name": "基隆市",
+   "kind": "CI",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 140,
+   "totalStations": 1200,
+   "candidates": [
+    {
+     "id": "10017-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 54166,
+     "officiallyElected": null
+    },
+    {
+     "id": "10017-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 15470,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10018",
+   "name": "新竹市",
+   "kind": "CI",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 133,
+   "totalStations": 1200,
+   "candidates": [
+    {
+     "id": "10018-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 39820,
+     "officiallyElected": null
+    },
+    {
+     "id": "10018-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 38210,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  },
+  {
+   "id": "10020",
+   "name": "嘉義市",
+   "kind": "CI",
+   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+   "sourceUpdatedAt": "2026-01-01T20:00:00+08:00",
+   "countedStations": 662,
+   "totalStations": 800,
+   "candidates": [
+    {
+     "id": "10020-1",
+     "number": 1,
+     "name": "虛構候選人A",
+     "party": "甲黨",
+     "votes": 184698,
+     "officiallyElected": null
+    },
+    {
+     "id": "10020-2",
+     "number": 2,
+     "name": "虛構候選人B",
+     "party": "乙黨",
+     "votes": 222829,
+     "officiallyElected": null
+    },
+    {
+     "id": "10020-3",
+     "number": 3,
+     "name": "虛構候選人C",
+     "party": "丙黨",
+     "votes": 120815,
+     "officiallyElected": null
+    },
+    {
+     "id": "10020-4",
+     "number": 4,
+     "name": "虛構候選人D",
+     "party": "無黨籍及未經政黨推薦",
+     "votes": 77123,
+     "officiallyElected": null
+    }
+   ],
+   "fetchError": null
+  }
+ ]
+}
