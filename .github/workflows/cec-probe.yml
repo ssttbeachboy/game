@@ -1,0 +1,15 @@
+name: CEC reachability probe
+on:
+  push:
+    branches: [claude/stoic-euler-33rn0v]
+    paths: [.github/workflows/cec-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          curl -sS -m 30 -A "Mozilla/5.0" -o p.html -w "%{http_code} %{size_download}\n" https://vote.cec.gov.tw/2026-local/zh-TW/TC/63000000000000000.html
+          grep -oE '已送投票所數/總投票所數: [0-9]+/[0-9]+|資料更新時間:&nbsp;[^<]+' p.html
