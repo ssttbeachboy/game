@@ -34,6 +34,8 @@ button:focus-visible{outline:3px solid var(--comb);outline-offset:2px}
 .proto{pointer-events:auto;background:var(--cream);padding:6px 6px 4px;border-radius:6px;box-shadow:0 6px 16px rgba(60,35,10,.3);transform:rotate(3deg);width:92px;text-align:center;font-size:11px;flex-shrink:0}
 .proto img{display:block;width:100%;border-radius:3px}
 .proto span{display:block;margin-top:3px}
+.hero-pick{display:flex;gap:8px;justify-content:center;pointer-events:auto;margin-bottom:8px}
+.chip.hero{font-size:16px;font-weight:700;padding:9px 18px}
 .view-tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;pointer-events:auto;margin-bottom:12px}
 .chip{border:0;background:rgba(255,247,223,.92);padding:7px 13px;border-radius:999px;font-size:14px;box-shadow:0 2px 0 var(--kraft-dk)}
 .chip[aria-pressed="true"]{background:var(--yolk)}
@@ -143,14 +145,18 @@ button:focus-visible{outline:3px solid var(--comb);outline-offset:2px}
   <div class="top-row">
     <div class="logo">
       <h1>啾啾快跑</h1>
-      <p id="dragHint">拖曳小雞 360° 旋轉・滾輪或雙指縮放</p>
+      <p id="dragHint">拖曳角色 360° 旋轉・滾輪或雙指縮放</p>
     </div>
     <figure class="proto" style="margin:0">
-      <img src="model.jpg" alt="黏土小雞原型照片" onerror="this.parentNode.hidden=true">
+      <img id="protoImg" src="model.jpg" alt="黏土小雞原型照片" onerror="this.parentNode.hidden=true">
       <span>黏土原型</span>
     </figure>
   </div>
   <div>
+    <div class="hero-pick" role="group" aria-label="選角色">
+      <button class="chip hero" data-hero="chick" aria-pressed="true">🐥 黏土小雞</button>
+      <button class="chip hero" data-hero="dog" aria-pressed="false">🐶 黏土狗狗</button>
+    </div>
     <div class="view-tools" role="group" aria-label="視角">
       <button class="chip" data-view="front">正面</button>
       <button class="chip" data-view="side">側面</button>
@@ -169,7 +175,7 @@ button:focus-visible{outline:3px solid var(--comb);outline-offset:2px}
 <section id="hud" class="layer" hidden>
   <div class="hud-row">
     <div class="pill hearts" id="hearts" aria-label="生命">♥♥♥</div>
-    <div class="pill"><span aria-hidden="true">🐛</span><span id="bugCount">0</span></div>
+    <div class="pill"><span aria-hidden="true" id="foodIcon">🐛</span><span id="bugCount">0</span></div>
     <div class="pill giant" id="giantPill" aria-label="巨大能量"><span id="giantTxt">巨大</span><i><b id="giantFill"></b></i></div>
     <div class="pill lvname" id="hudLevel">四號公園</div>
     <div class="spacer"></div>
@@ -202,7 +208,7 @@ button:focus-visible{outline:3px solid var(--comb);outline-offset:2px}
       <div class="actions">
         <button class="btn primary" id="mpJoin" disabled>進入房間</button>
         <button class="btn" id="mpClear">重新選</button>
-        <button class="btn" id="mpBack">回到小雞</button>
+        <button class="btn backHero" id="mpBack">回到小雞</button>
       </div>
     </div>
     <div id="mpLobby" hidden>
@@ -411,11 +417,149 @@ function buildChick() {
     for (const t of [-1, 0, 1]) f.add(mesh(S, Y, 0.09, 0.09, 0.12, t * 0.14, 0.09, 0.3));
     chick.add(f); feet.push(f);
   }
-  chick.userData = { rig, wings, feet, crest, tipPiv, eyes };
+  chick.userData = { kind: 'chick', rig, wings, feet, crest, tipPiv, eyes };
   chick.traverse(o => { if (o.isMesh) o.castShadow = true; });
   return chick;
 }
-const chick = buildChick();
+
+/* ================= The clay dog ================= */
+// red-brown clay marbled with dark brown, as in the photo
+function marbleTex(base, streak, n, wMin, wMax, alpha, blobs = 0) {
+  return canvasTex(256, 256, (x, w, h) => {
+    x.fillStyle = base; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < blobs; i++) { // soft smudges where the colours were kneaded together
+      const r = rand(20, 50), cx = rand(0, w), cy = rand(0, h), g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, streak); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.globalAlpha = rand(0.2, 0.45); x.fillStyle = g; x.fillRect(cx - r, cy - r, r * 2, r * 2);
+    }
+    x.lineCap = 'round'; x.strokeStyle = streak;
+    for (let i = 0; i < n; i++) { // thin wandering swirls, a few lines side by side like real marbling
+      const a = rand(0, w), b = rand(0, h), ang = rand(0, Math.PI * 2), len = rand(40, 110), curl = rand(-0.05, 0.05);
+      for (let k = 0; k < 3; k++) {
+        x.globalAlpha = rand(alpha * 0.4, alpha); x.lineWidth = rand(wMin, wMax);
+        let px = a + k * 5 * Math.sin(ang), py = b - k * 5 * Math.cos(ang), d = ang;
+        x.beginPath(); x.moveTo(px, py);
+        for (let t = 0; t < len; t += 4) { d += curl + Math.sin(t * 0.08 + i) * 0.05; px += Math.cos(d) * 4; py += Math.sin(d) * 4; x.lineTo(px, py); }
+        x.stroke();
+      }
+    }
+    x.globalAlpha = 1;
+  });
+}
+const DOG = { red: 0xc0563c, dark: 0x3a2521 };
+let dogMats = null;
+function dogMaterials() {
+  if (dogMats) return dogMats;
+  const mk = (map, rough) => new THREE.MeshStandardMaterial({ map, roughness: rough, metalness: 0, bumpMap: clayBump, bumpScale: 0.006 });
+  dogMats = {
+    body: mk(marbleTex('#c0563c', '#3a2521', 6, 1.5, 4.5, 0.65, 5), 0.78),
+    head: mk(marbleTex('#3d2723', '#b8533b', 12, 1.5, 4, 0.75, 6), 0.72),
+    leg: mk(marbleTex('#c0563c', '#3a2521', 3, 1.5, 4, 0.55, 3), 0.78),
+    dark: smoothClay(DOG.dark, 0.66),
+    red: smoothClay(DOG.red, 0.7),
+    eye: smoothClay(0x140d0b, 0.3),
+    shine: new THREE.MeshBasicMaterial({ color: 0xffffff }),
+  };
+  return dogMats;
+}
+function buildDog() {
+  const M = dogMaterials(), S = smoothSph;
+  const dog = new THREE.Group(), rig = new THREE.Group(); dog.add(rig);
+  // body, chest and back haunches
+  rig.add(mesh(S, M.body, 0.6, 0.52, 0.92, 0, 1.0, -0.12));
+  rig.add(mesh(S, M.body, 0.5, 0.55, 0.45, 0, 1.06, 0.45));
+  for (const s of [-1, 1]) rig.add(mesh(S, M.body, 0.27, 0.36, 0.38, s * 0.33, 0.95, -0.62));
+  // dark collar round the neck
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.13, 14, 32), M.dark);
+  collar.position.set(0, 1.42, 0.62); collar.rotation.x = Math.PI / 2 - 0.55; collar.scale.set(1.08, 1, 1); rig.add(collar);
+  // head on a pivot so it can nod
+  const head = new THREE.Group(); head.position.set(0, 1.58, 0.74); rig.add(head);
+  head.add(mesh(S, M.head, 0.6, 0.54, 0.55, 0, 0.26, 0.05));
+  head.add(mesh(S, M.head, 0.34, 0.26, 0.34, 0, 0.06, 0.5));
+  head.add(mesh(S, M.dark, 0.14, 0.12, 0.12, 0, 0.16, 0.83));
+  // open mouth: a red-brown lower jaw, like the clay tongue
+  const jaw = new THREE.Group(); jaw.position.set(0, -0.06, 0.3); head.add(jaw);
+  jaw.add(mesh(S, M.red, 0.25, 0.1, 0.3, 0, -0.08, 0.2));
+  // eyes: round raised clay discs, mirrored, with a tiny shine
+  const eyes = [];
+  for (const s of [-1, 1]) {
+    const e = new THREE.Group(), lid = new THREE.Group(); e.add(lid);
+    lid.add(mesh(S, M.eye, 0.14, 0.15, 0.06, 0, 0, 0, false));
+    lid.add(mesh(S, M.shine, 0.035, 0.035, 0.02, s * -0.04, 0.05, 0.05, false));
+    const p = new THREE.Vector3(s * 0.25, 0.39, 0.53);
+    e.position.copy(p); e.lookAt(p.clone().add(new THREE.Vector3(s * 0.45, 0.25, 0.85)));
+    head.add(e); eyes.push(lid);
+  }
+  // pointed ears on pivots
+  const ears = [];
+  for (const s of [-1, 1]) {
+    const piv = new THREE.Group(); piv.position.set(s * 0.3, 0.66, -0.02); piv.rotation.z = s * -0.28;
+    piv.add(mesh(GEO.cone, M.head, 0.17, 0.42, 0.13, 0, 0.18, 0));
+    head.add(piv); ears.push(piv);
+  }
+  // tail sticks up at the back
+  const tail = new THREE.Group(); tail.position.set(0, 1.3, -0.95); rig.add(tail);
+  const tc = mesh(GEO.cone, M.red, 0.13, 0.6, 0.13, 0, 0.26, -0.06); tc.rotation.x = -0.35; tail.add(tc);
+  // four legs on hip pivots (outside the rig so they stay on the ground)
+  const legs = [];
+  for (const [x, z] of [[-0.32, 0.45], [0.32, 0.45], [-0.32, -0.62], [0.32, -0.62]]) {
+    const piv = new THREE.Group(); piv.position.set(x, 0.85, z);
+    piv.add(mesh(GEO.cyl, M.leg, 0.15, 0.72, 0.15, 0, -0.38, 0));
+    piv.add(mesh(S, M.leg, 0.17, 0.12, 0.22, 0, -0.74, 0.06));
+    dog.add(piv); legs.push(piv);
+  }
+  dog.userData = { kind: 'dog', rig, head, jaw, ears, tail, legs, eyes };
+  dog.traverse(o => { if (o.isMesh && o.material !== M.shine) o.castShadow = true; });
+  return dog;
+}
+function poseDog(t, mode, opts, who) {
+  const { rig, head, jaw, ears, tail, legs } = who.userData;
+  if (mode === 'run') {
+    const f = opts.freq || 14, ph = t * f, air = opts.air || 0;
+    rig.position.y = air ? 0.05 : Math.abs(Math.sin(ph)) * 0.12;
+    rig.rotation.set(air ? -0.08 : Math.sin(ph) * 0.07, 0, Math.sin(ph * 0.5) * 0.03);
+    legs.forEach((l, i) => {
+      const front = i < 2, p = ph + (front ? 0 : Math.PI * 0.7) + (i % 2) * 0.35;
+      l.rotation.x = air ? (front ? -0.75 : 0.75) : Math.sin(p) * 0.7;
+      l.position.y = 0.85 + (air ? 0.12 : Math.max(0, Math.cos(p)) * 0.08);
+    });
+    head.rotation.set(Math.sin(ph) * 0.08, 0, 0);
+    jaw.rotation.x = 0.18 + Math.sin(ph * 2) * 0.06;
+    ears.forEach((e, i) => e.rotation.x = -0.15 - Math.abs(Math.sin(ph)) * 0.2 - (air ? 0.25 : 0));
+    tail.rotation.set(0.3, 0, Math.sin(t * 18) * 0.45);
+  } else {
+    const hop = opts.hop || 0, wave = opts.wave || 0;
+    rig.position.y = Math.sin(t * 2) * 0.015 + hop;
+    rig.rotation.set(0, 0, 0);
+    const s = 1 + Math.sin(t * 2) * 0.012; rig.scale.set(s, 1 / s, s);
+    legs.forEach((l, i) => { l.position.y = 0.85 + hop; l.rotation.x = (opts.hopFlap || 0) * (i < 2 ? -0.5 : 0.5); });
+    if (wave) legs[1].rotation.x = -1.1 + Math.sin(t * 16) * 0.3; // shake a paw
+    head.rotation.set(Math.sin(t * 0.9) * 0.05, Math.sin(t * 0.6) * 0.15, wave ? 0.2 : Math.sin(t * 1.1) * 0.06);
+    jaw.rotation.x = 0.12 + Math.sin(t * 3) * 0.04;
+    ears.forEach((e, i) => e.rotation.x = Math.sin(t * 2.3 + i) * 0.06);
+    tail.rotation.set(0, 0, Math.sin(t * (wave ? 22 : 7)) * (wave ? 0.6 : 0.35));
+  }
+}
+
+/* ================= Characters ================= */
+const HEROES = {
+  chick: { name: '黏土小雞', short: '小雞', emoji: '🐥', photo: 'model.jpg', food: '🐛', foodWord: '小蟲', colors: [0xffe36a, 0xff6a24] },
+  dog: { name: '黏土狗狗', short: '狗狗', emoji: '🐶', photo: 'dog.jpg', food: '🍖', foodWord: '肉肉餅乾', colors: [0xc0563c, 0x3a2521] },
+};
+const MODELS = {};
+const heroModel = k => MODELS[k] || (MODELS[k] = k === 'dog' ? buildDog() : buildChick());
+let heroKind = 'chick';
+try { if (localStorage.getItem('chickrun-hero') === 'dog') heroKind = 'dog'; } catch (e) {}
+const hero = () => HEROES[heroKind];
+// "chick" is the player's character wrapper; its model can be the chick or the dog
+const chick = new THREE.Group();
+function setHero(k) {
+  heroKind = HEROES[k] ? k : 'chick';
+  try { localStorage.setItem('chickrun-hero', heroKind); } catch (e) {}
+  while (chick.children.length) chick.remove(chick.children[0]);
+  const m = heroModel(heroKind); chick.add(m); chick.userData = m.userData;
+  syncHeroUI();
+}
 function blink(t, who = chick) { // quick blink every ~3.5s
   const k = (t % 3.5), y = k < 0.12 ? Math.max(0.1, Math.abs(k - 0.06) / 0.06) : 1;
   who.userData.eyes.forEach(e => e.scale.y = y);
@@ -423,8 +567,9 @@ function blink(t, who = chick) { // quick blink every ~3.5s
 
 // animation helpers
 function poseChick(t, mode, opts = {}, who = chick) {
-  const { rig, wings, feet, crest, tipPiv } = who.userData;
   blink(t, who);
+  if (who.userData.kind === 'dog') return poseDog(t, mode, opts, who);
+  const { rig, wings, feet, crest, tipPiv } = who.userData;
   if (mode === 'run') {
     const f = opts.freq || 14, ph = t * f;
     const air = opts.air || 0;
@@ -472,6 +617,8 @@ function tone(f1, f2, dur, type = 'square', vol = 0.06, delay = 0) {
 }
 const GIANT_NEED = 10, GIANT_TIME = 8;
 const SFX = {
+  woof: () => { tone(380, 220, 0.12, 'sawtooth', 0.06); tone(420, 240, 0.12, 'sawtooth', 0.05, 0.16); },
+  voice: () => (heroKind === 'dog' ? SFX.woof() : SFX.peep()),
   peep: () => { tone(1300, 1900, 0.08, 'sine', 0.08); tone(1500, 2200, 0.08, 'sine', 0.07, 0.1); },
   jump: () => tone(420, 900, 0.16, 'triangle', 0.08),
   eat: () => { tone(880, 1320, 0.07, 'square', 0.05); tone(1320, 1760, 0.08, 'square', 0.045, 0.06); },
@@ -560,6 +707,7 @@ const viewer = { scene: new THREE.Scene(), theta: 0.5, elev: 0.18, r: 6.6, auto:
   const floor = mesh(new THREE.CircleGeometry(30, 40), flat(0xd7b483, { flatShading: false }), 1, 1, 1, 0, -0.13, 0);
   floor.rotation.x = -Math.PI / 2; floor.castShadow = false; s.add(floor);
 })();
+setHero(heroKind);
 viewer.scene.add(chick);
 const VIEWS = { front: [0, 0.15], side: [Math.PI / 2, 0.12], back: [Math.PI, 0.15], top: [0.3, 1.2] };
 let viewTarget = null;
@@ -964,9 +1112,23 @@ function rockMesh(color) {
   g.add(mesh(GEO.dode, flat(color - 0x0a0a0a), 0.28, 0.24, 0.28, rand(-0.5, 0.5), 0.15, 0.35));
   return g;
 }
+function dogFood(body) {
+  if (Math.random() < 0.55) { // bone-shaped dog biscuit
+    const B = clay(0xd9a25a, 0.7);
+    const bar = mesh(GEO.cyl, B, 0.1, 0.62, 0.1, 0, 0.3, 0); bar.rotation.z = Math.PI / 2; body.add(bar);
+    for (const x of [-0.32, 0.32]) for (const y of [-0.09, 0.09]) body.add(mesh(GEO.sph, B, 0.12, 0.12, 0.1, x, 0.3 + y, 0));
+  } else { // meat on a bone
+    body.add(mesh(GEO.sph, clay(0xa8452e, 0.62), 0.3, 0.24, 0.24, 0.08, 0.3, 0));
+    body.add(mesh(GEO.sph, clay(0xc9653f, 0.62), 0.22, 0.17, 0.2, 0.14, 0.38, 0.06));
+    const W = clay(0xfff4e2, 0.6);
+    const st = mesh(GEO.cyl, W, 0.06, 0.36, 0.06, -0.3, 0.3, 0); st.rotation.z = Math.PI / 2; body.add(st);
+    body.add(mesh(GEO.sph, W, 0.08, 0.08, 0.08, -0.5, 0.35, 0), mesh(GEO.sph, W, 0.08, 0.08, 0.08, -0.5, 0.25, 0));
+  }
+}
 function bugMesh() {
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-  if (Math.random() < 0.55) { // caterpillar
+  if (heroKind === 'dog') dogFood(body);
+  else if (Math.random() < 0.55) { // caterpillar
     const greens = [0x7fd14a, 0x5fbe3a];
     for (let i = 0; i < 4; i++) body.add(mesh(GEO.sph, clay(greens[i % 2], 0.6), 0.17, 0.17, 0.17, 0, 0.18, 0.3 - i * 0.22));
     const head = mesh(GEO.sph, clay(0x9be05c, 0.6), 0.21, 0.21, 0.21, 0, 0.26, 0.5); body.add(head);
@@ -1142,16 +1304,29 @@ function renderLevels() {
   }).join('');
 }
 renderLevels();
-$('#levels').addEventListener('click', e => { const b = e.target.closest('.lv'); if (b) { ensureAudio(); SFX.peep(); game.mpSeed = null; startLevel(+b.dataset.level); } });
+$('#levels').addEventListener('click', e => { const b = e.target.closest('.lv'); if (b) { ensureAudio(); SFX.voice(); game.mpSeed = null; startLevel(+b.dataset.level); } });
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
   const [t, e] = VIEWS[b.dataset.view];
   // shortest rotation to target
   let d = ((t - viewer.theta) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
   viewTarget = [viewer.theta + d, e]; setAuto(false);
 }));
+function syncHeroUI() {
+  const H = hero();
+  document.querySelectorAll('[data-hero]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hero === heroKind));
+  const img = document.getElementById('protoImg'); if (img) { img.src = H.photo; img.alt = H.name + '原型照片'; img.parentNode.hidden = false; }
+  const fi = document.getElementById('foodIcon'); if (fi) fi.textContent = H.food;
+  document.querySelectorAll('.backHero').forEach(b => b.textContent = '回到' + H.short);
+}
+document.querySelectorAll('[data-hero]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.hero === heroKind) return;
+  ensureAudio(); setHero(b.dataset.hero);
+  SFX.voice();
+  viewer.hopV = 5;
+}));
 function setAuto(on) { viewer.auto = on; $('#autoBtn').setAttribute('aria-pressed', on); }
 $('#autoBtn').addEventListener('click', () => { setAuto(!viewer.auto); viewTarget = null; });
-$('#waveBtn').addEventListener('click', () => { ensureAudio(); SFX.peep(); viewer.wave = 1.6; });
+$('#waveBtn').addEventListener('click', () => { ensureAudio(); SFX.voice(); viewer.wave = 1.6; });
 const muteBtn = $('#muteBtn');
 const musicBtn = $('#musicBtn');
 function syncMute() {
@@ -1213,14 +1388,14 @@ function startLevel(li) {
   $('#pauseBtn').hidden = !!game.mpSeed; $('#progRival').hidden = true;
   $('#hudLevel').textContent = game.mpSeed ? '雙人・' + game.L.name : game.L.name;
   updateHud(); mode = 'game'; playMusic(game.L.id);
-  showBanner(`${game.L.name}<small><span>${game.L.tag}・吃小蟲、跳過石頭！</span></small>`, 1700);
+  showBanner(`${game.L.name}<small><span>${game.L.tag}・吃${hero().foodWord}、跳過石頭！</span></small>`, 1700);
   canvas.focus({ preventScroll: true });
 }
 function togglePause(force) {
   if (mode !== 'game' || game.mpSeed) return;
   if (game.state === 'play' && force !== false) {
     game.state = 'paused'; playMusic(null);
-    openModal('暫停中', game.L.name, null, [], [['繼續跑', () => { closeModal(); game.state = 'play'; music.cur = null; playMusic(game.L.id); }, true], ['重新開始', () => startLevel(game.li)], ['回到小雞', toViewer]]);
+    openModal('暫停中', game.L.name, null, [], [['繼續跑', () => { closeModal(); game.state = 'play'; music.cur = null; playMusic(game.L.id); }, true], ['重新開始', () => startLevel(game.li)], ['回到' + hero().short, toViewer]]);
   } else if (game.state === 'paused') { closeModal(); game.state = 'play'; playMusic(game.L.id); }
 }
 function levelClear() {
@@ -1236,9 +1411,9 @@ function levelClear() {
   try { localStorage.setItem('chickrun-best', JSON.stringify(best)); } catch (e) {}
   setTimeout(() => {
     const last = game.li === LEVELS.length - 1;
-    openModal(last ? '全部通關！' : '過關！', last ? '啾啾從公園一路跑到沖繩海邊了' : `${game.L.name} 完成`, stars,
-      [[game.bugs, '吃到小蟲'], [game.hp, '剩下愛心'], [score, '分數']],
-      [last ? ['回到小雞', toViewer, true] : ['下一關：' + LEVELS[game.li + 1].name, () => startLevel(game.li + 1), true], ['再玩一次', () => startLevel(game.li)], ...(last ? [] : [['回到小雞', toViewer]])]);
+    openModal(last ? '全部通關！' : '過關！', last ? hero().short + '從公園一路跑到沖繩海邊了' : `${game.L.name} 完成`, stars,
+      [[game.bugs, '吃到' + hero().foodWord], [game.hp, '剩下愛心'], [score, '分數']],
+      [last ? ['回到' + hero().short, toViewer, true] : ['下一關：' + LEVELS[game.li + 1].name, () => startLevel(game.li + 1), true], ['再玩一次', () => startLevel(game.li)], ...(last ? [] : [['回到' + hero().short, toViewer]])]);
   }, 1600);
 }
 function gameOver() {
@@ -1246,8 +1421,8 @@ function gameOver() {
   chick.userData.rig.visible = true;
   if (game.mpSeed) return;
   setTimeout(() => openModal('跌倒了…', `在 ${game.L.name} 跑了 ${Math.round(game.dist / game.L.length * 100)}%`, null,
-    [[game.bugs, '吃到小蟲'], [Math.round(game.dist) + 'm', '距離'], [game.bugs * 10, '分數']],
-    [['再試一次', () => startLevel(game.li), true], ['回到小雞', toViewer]]), 1100);
+    [[game.bugs, '吃到' + hero().foodWord], [Math.round(game.dist) + 'm', '距離'], [game.bugs * 10, '分數']],
+    [['再試一次', () => startLevel(game.li), true], ['回到' + hero().short, toViewer]]), 1100);
 }
 
 /* ================= Input ================= */
@@ -1309,7 +1484,7 @@ const endPtr = e => {
 };
 canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr);
 canvas.addEventListener('wheel', e => { if (mode === 'viewer') { e.preventDefault(); viewer.r = clamp(viewer.r * (1 + e.deltaY * 0.001), 3.4, 11); } }, { passive: false });
-canvas.addEventListener('dblclick', () => { if (mode === 'viewer') { viewer.hopV = 6; SFX.peep(); } });
+canvas.addEventListener('dblclick', () => { if (mode === 'viewer') { viewer.hopV = 6; SFX.voice(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden && game.state === 'play') togglePause(); });
 
 /* ================= Two-player race (room capability, presence only) ================= */
@@ -1344,8 +1519,8 @@ function mpRender() {
   const { me, other, host } = mpPlayers();
   const iAmHost = host && me && host.peer === me.peer;
   const hostLv = host && typeof host.presence.lv === 'number' ? clamp(host.presence.lv | 0, 0, LEVELS.length - 1) : 0;
-  mpEl('mpMe').innerHTML = `<b>你</b><span>${mp.ready ? '準備好了 ✔' : '還沒準備'}</span>`;
-  mpEl('mpOther').innerHTML = other ? `<b>朋友</b><span>${other.presence.ready ? '準備好了 ✔' : '已加入，還沒準備'}</span>` : '<b>朋友</b><span>等待朋友加入…</span>';
+  mpEl('mpMe').innerHTML = `<b>${hero().emoji} 你</b><span>${mp.ready ? '準備好了 ✔' : '還沒準備'}</span>`;
+  mpEl('mpOther').innerHTML = other ? `<b>${HEROES[other.presence.ch] ? HEROES[other.presence.ch].emoji : '🐥'} 朋友</b><span>${other.presence.ready ? '準備好了 ✔' : '已加入，還沒準備'}</span>` : '<b>朋友</b><span>等待朋友加入…</span>';
   mpEl('mpOther').classList.toggle('wait', !other);
   document.querySelectorAll('#mpLevels button').forEach((b, i) => { b.setAttribute('aria-pressed', i === (iAmHost ? mp.lv : hostLv)); b.disabled = !iAmHost; });
   mpEl('mpLvHint').textContent = iAmHost ? '你先進房間，由你選關卡' : '由先進房間的朋友選關卡';
@@ -1367,7 +1542,7 @@ async function mpJoin() {
     mp.room = await api.join('chick-' + mp.code.join(''));
   } catch (e) { mpMsg(e && e.code === 'not_permitted' ? '你的帳號不能使用連線房間。' : '連不上房間，請再試一次。'); return; }
   mp.joinedAt = Date.now(); mp.ready = false; mp.lastGo = null;
-  mp.room.presence({ t: mp.joinedAt, ready: false, lv: mp.lv, st: 'lobby', go: null }).catch(() => {});
+  mp.room.presence({ t: mp.joinedAt, ready: false, lv: mp.lv, st: 'lobby', go: null, ch: heroKind }).catch(() => {});
   mp.room.onPeers(mpOnPeers, () => { mpMsg('連線中斷了，請離開房間再進來一次。'); });
   mpMsg(''); mpShowStep('lobby'); mpRender();
 }
@@ -1396,7 +1571,7 @@ function mpBeginRace(lv, seed) {
   mpEl('mp').hidden = true;
   game.mpSeed = seed;
   startLevel(lv);
-  mp.room && mp.room.presence({ st: 'race', d: 0, x: 0, y: 0, g: 0, b: 0, ft: null }).catch(() => {});
+  mp.room && mp.room.presence({ st: 'race', d: 0, x: 0, y: 0, g: 0, b: 0, ft: null, ch: heroKind }).catch(() => {});
 }
 function mpAfterRace() { // back to the lobby for a rematch
   closeModal();
@@ -1409,8 +1584,8 @@ function mpAfterRace() { // back to the lobby for a rematch
   playMusic('title');
   mpEl('mp').hidden = false; mpShowStep(mp.room ? 'lobby' : 'code'); mpRender();
 }
-function buildGhost() {
-  const gch = buildChick(), pink = new THREE.Color(0xff7fb6), cache = new Map();
+function buildGhost(kind) {
+  const gch = kind === 'dog' ? buildDog() : buildChick(), pink = new THREE.Color(0xff7fb6), cache = new Map();
   gch.traverse(o => {
     if (!o.isMesh) return; o.castShadow = false;
     let m = cache.get(o.material);
@@ -1430,7 +1605,9 @@ function mpTick(dt) {
       st: g.state === 'over' ? 'out' : (mp.myFinish != null ? 'done' : 'race'), ft: mp.myFinish == null ? null : Math.round(mp.myFinish * 100) / 100 }).catch(() => {});
   }
   // draw the friend
-  if (!mp.ghost) mp.ghost = buildGhost();
+  const gk = p && p.ch === 'dog' ? 'dog' : 'chick';
+  if (mp.ghost && mp.ghost.userData.kind !== gk) { mp.ghost.parent && mp.ghost.parent.remove(mp.ghost); mp.ghost = null; }
+  if (!mp.ghost) mp.ghost = buildGhost(gk);
   if (mp.ghost.parent !== g.scene) g.scene.add(mp.ghost);
   const ok = p && typeof p.d === 'number' && p.st !== 'lobby';
   mp.ghost.visible = !!ok;
@@ -1465,7 +1642,7 @@ function mpMaybeResult() {
   } else return;
   mp.resultShown = true;
   setTimeout(() => openModal(title, sub, null,
-    [[g.bugs, '吃到小蟲'], [p && typeof p.b === 'number' ? p.b : '-', '朋友的小蟲'], [mp.myFinish != null ? mp.myFinish.toFixed(1) + '秒' : '-', '你的時間']],
+    [[g.bugs, '吃到' + hero().foodWord], [p && typeof p.b === 'number' ? p.b : '-', '朋友吃到'], [mp.myFinish != null ? mp.myFinish.toFixed(1) + '秒' : '-', '你的時間']],
     [['回房間再比一次', mpAfterRace, true], ['離開連線', () => { mpAfterRace(); mpClose(); }]]), 1400);
 }
 
@@ -1597,7 +1774,7 @@ function updateGame(dt) {
       } else if (u.kind === 'rock' && g.y < 0.75 && g.inv <= 0) {
         u.done = true; u.fly = true; u.vel = new THREE.Vector3(rand(-3, 3), 6, -4);
         g.hp--; g.inv = 2.2; g.slow = 0.35; g.shake = 0.35; SFX.hit();
-        burst(chick.position, [0xffe36a, 0xff6a24], 12, 5);
+        burst(chick.position, hero().colors, 12, 5);
         updateHud();
         if (g.hp <= 0) gameOver();
       }
