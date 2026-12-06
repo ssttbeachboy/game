@@ -1,0 +1,83 @@
+name: Election data (CEC → election/data)
+
+# Fetches the official CEC mayor/magistrate vote-count pages (vote.cec.gov.tw), converts
+# them to election/data/mayor-2026.json and commits only when the data changed (or every
+# 10 minutes as a heartbeat). The branch-based GitHub Pages site then redeploys.
+# Each run loops for up to ~55 minutes, fetching every 2 minutes (the official pages
+# update once a minute); the schedule only restarts the loop.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'How long to keep fetching (minutes)'
+        default: '55'
+      force:
+        description: 'Run even outside the election-night window'
+        type: boolean
+        default: false
+
+concurrency:
+  group: election-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  fetch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 62
+    steps:
+      - name: Election-night window check
+        id: window
+        run: |
+          # Active from 2026-11-28 16:00 to 2026-11-29 04:00 Taiwan time (UTC+8).
+          now=$(date -u +%s)
+          if [ "${{ inputs.force }}" = "true" ] || { [ $now -ge $(date -u -d 2026-11-28T08:00:00Z +%s) ] && [ $now -lt $(date -u -d 2026-11-28T20:00:00Z +%s) ]; }; then
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Outside the election-night window; nothing to do."
+            echo "active=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.active == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.window.outputs.active == 'true'
+        with:
+          node-version: '22'
+      - name: Fetch loop
+        if: steps.window.outputs.active == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINUTES: ${{ inputs.minutes || '55' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          OUT=election/data/mayor-2026.json
+          end=$((SECONDS + MINUTES * 60))
+          while [ $SECONDS -lt $end ]; do
+            git pull -q --rebase origin main || true
+            node --experimental-strip-types --no-warnings taiwan-election-2026/scripts/fetch-cec.ts "$OUT" \
+              || echo "::warning::fetch failed; keeping the previous snapshot"
+            if [ -n "$(git status --porcelain -- "$OUT")" ]; then
+              git add "$OUT"
+              git commit -q -m "election data: CEC snapshot $(TZ=Asia/Taipei date '+%m/%d %H:%M')"
+              git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -q origin HEAD:main; } || echo "::warning::push failed"
+              sha=$(git rev-parse HEAD)
+              sleep 20
+              # Make sure Pages rebuilds even if a GITHUB_TOKEN push does not trigger it.
+              latest=$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest" --jq .commit 2>/dev/null || true)
+              if [ "$latest" != "$sha" ]; then
+                gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null 2>&1 && echo "requested a Pages build" || true
+              fi
+            fi
+            # Stop early once every county reports all stations counted.
+            if node -e 'const s=require("./'"$OUT"'");process.exit(s.districts.length===22&&s.districts.every(d=>d.totalStations&&d.countedStations===d.totalStations)?0:1)'; then
+              echo "All 22 counties fully counted."; break
+            fi
+            sleep 120
+          done

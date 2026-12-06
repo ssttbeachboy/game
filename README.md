@@ -31,3 +31,9 @@
 - 單一 HTML 檔，用 [Three.js](https://threejs.org/) r128 畫 3D，從 cdnjs 載入。
 - 小雞和所有場景都是用程式畫出來的，沒有另外的 3D 模型檔。
 - `model.jpg` 是黏土小雞的原型照片。
+
+## 2026 縣市長即時開票 `election/`
+
+非官方的 115 年直轄市長、縣市長開票整理，資料來自中選會。原始碼在 `taiwan-election-2026/`，說明見該資料夾的 README。
+
+- https://ssttbeachboy.github.io/game/election/
